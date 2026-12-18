@@ -22,6 +22,7 @@ export class UsersService {
       username,
       password: hashedPassword,
       name,
+      accountStatus: 'active',
     });
 
     const newUser = await this.usersRepository.save(user);
@@ -34,7 +35,7 @@ export class UsersService {
   async findMany(dto: FindUsersDto) {
     // const query: Partial<User> = {};
     // return this.usersRepository.find();
-    return this.usersRepository.createQueryBuilder('user').getMany();
+    return this.usersRepository.find();
   }
 
   async findOne(
